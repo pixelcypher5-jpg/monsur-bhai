@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monsur Rahman | Digital Marketer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    /* Base Reset */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body { background:#f0f4f8; color:#333; scroll-behavior:smooth; overflow-x:hidden; }
+    a { text-decoration:none; color:inherit; }
+
+    /* Header */
+    header {
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white;
+      padding:100px 20px 60px;
+      text-align:center;
+      overflow:hidden;
+      position:relative;
+    }
+    header img {
+      width:160px; height:160px; border-radius:50%; object-fit:cover;
+      border:4px solid #fff; margin-bottom:20px; transition:transform 0.5s ease;
+    }
+    header img:hover { transform: scale(1.05); }
+    header h1 { font-size:3em; margin-bottom:10px; }
+    header p { font-size:1.3em; min-height:1.5em; color:#cce0ff; }
+
+    nav {
+      display:flex; justify-content:center; gap:30px; margin-top:30px; flex-wrap:wrap;
+    }
+    nav a { color:#cce0ff; font-weight:500; position:relative; transition:0.3s; }
+    nav a::after { content:""; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:#fff; transition:0.3s; }
+    nav a:hover::after { width:100%; }
+
+    /* Counters */
+    .counters { display:flex; justify-content:center; gap:50px; margin-top:50px; flex-wrap:wrap; }
+    .counter { text-align:center; }
+    .counter h3 { font-size:2em; color:#fff; margin-bottom:5px; }
+    .counter p { color:#cce0ff; font-weight:500; }
+
+    /* Sections */
+    section { padding:80px 20px; max-width:1000px; margin:auto; opacity:0; transform:translateY(50px); transition:all 1s ease-out; }
+    section.visible { opacity:1; transform:translateY(0); }
+    h2 { font-size:2em; margin-bottom:40px; text-align:center; color:#1e3c72; }
+
+    /* About Section */
+    .about { display:flex; flex-wrap:wrap; gap:40px; align-items:center; }
+    .about-text { flex:1 1 400px; }
+    .about-text p { font-size:1.1em; line-height:1.6; }
+    .about-image img { border-radius:15px; width:100%; max-width:300px; transition:transform 0.3s; }
+    .about-image img:hover { transform:scale(1.05); }
+
+    /* Skills */
+    .skills .skill-bar { margin-bottom:25px; }
+    .skill-bar span { font-weight:600; margin-bottom:5px; display:block; }
+    .skill-bar .bar { height:20px; background:#cce0ff; border-radius:10px; overflow:hidden; }
+    .skill-bar .bar div {
+      height:100%; width:0; background:linear-gradient(90deg,#2a5298,#1e90ff);
+      border-radius:10px; transition:width 1.2s ease-in-out;
+    }
+
+    /* Experience */
+    .job { background:#fff; padding:25px; margin-bottom:25px; border-left:5px solid #2a5298;
+      box-shadow:0 8px 20px rgba(0,0,0,0.05); border-radius:10px; transition:transform 0.3s, box-shadow 0.3s; }
+    .job:hover { transform:translateY(-8px); box-shadow:0 12px 25px rgba(0,0,0,0.1); }
+    .job h3 { font-size:1.3em; color:#1e3c72; margin-bottom:5px; }
+    .job p { margin:5px 0; }
+
+    /* Footer */
+    footer { background:#1e3c72; color:#fff; padding:50px 20px; text-align:center; position:relative; }
+    footer a { margin:0 10px; color:#cce0ff; transition:0.3s; }
+    footer a:hover { color:#fff; }
+    footer p { margin-top:15px; font-size:0.9em; }
+
+    /* Back to top */
+    #back-to-top {
+      position:fixed; bottom:30px; right:30px; background:#1e3c72; color:#fff;
+      padding:12px 15px; border-radius:50%; font-size:18px; cursor:pointer; display:none; transition:0.3s;
+    }
+    #back-to-top:hover { background:#2a5298; }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      .about { flex-direction:column; text-align:center; }
+      .about-text { flex:1 1 100%; }
+      .counters { gap:30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="profile.jpg" alt="Monsur Rahman Profile Picture" id="profile-pic">
+    <h1>Monsur Rahman</h1>
+    <p id="typed-text"></p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="counters">
+      <div class="counter">
+        <h3 id="projects">0</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="counter">
+        <h3 id="clients">0</h3>
+        <p>Clients Served</p>
+      </div>
+      <div class="counter">
+        <h3 id="years">0</h3>
+        <p>Years Experience</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p>Hello! I'm Monsur Rahman, a passionate digital marketer with over 5 years of experience helping brands grow their online presence. I specialize in SEO, social media marketing, and content strategy. I love crafting campaigns that deliver measurable results and create meaningful connections with audiences.</p>
+    </div>
+    <div class="about-image">
+      <img src="about.png" alt="About Image">
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <h2>My Skills</h2>
+    <div class="skill-bar">
+      <span>SEO Optimization</span>
+      <div class="bar"><div data-width="90%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>Social Media Marketing</span>
+      <div class="bar"><div data-width="85%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>Content Strategy</span>
+      <div class="bar"><div data-width="80%"></div></div>
+    </div>
+    <div class="skill-bar">
+      <span>Google Ads & Analytics</span>
+      <div class="bar"><div data-width="75%"></div></div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience">
+    <h2>Experience</h2>
+    <div class="job">
+      <h3>Senior Digital Marketer | BlueWave Agency</h3>
+      <p>Jan 2022 - Present</p>
+      <p>Lead SEO and social media campaigns for international clients. Increased website traffic by 150% and engagement by 80% in under a year.</p>
+    </div>
+    <div class="job">
+      <h3>Digital Marketing Specialist | Creative Sparks</h3>
+      <p>Jun 2018 - Dec 2021</p>
+      <p>Managed PPC campaigns and content strategy, achieving top search rankings for clients in diverse industries.</p>
+    </div>
+    <div class="job">
+      <h3>Marketing Intern | NextGen Solutions</h3>
+      <p>Jan 2017 - May 2018</p>
+      <p>Assisted in campaign research, analytics reporting, and social media management.</p>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="contact-info">
+      <p>Email: <a href="mailto:monsur.rahman@example.com">monsur.rahman@example.com</a></p>
+      <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+      <p>
+        <a href="#">LinkedIn</a> | 
+        <a href="#">Twitter</a> | 
+        <a href="#">Instagram</a> | 
+        <a href="#">Facebook</a>
+      </p>
+    </div>
+    <p>&copy; 2026 Monsur Rahman. All rights reserved.</p>
+  </footer>
+
+  <div id="back-to-top">&#8679;</div>
+
+  <!-- Scripts -->
+  <script>
+    // Typewriter effect
+    const typedText = document.getElementById('typed-text');
+    const phrases = ["Digital Marketer","SEO Specialist","Brand Strategist","Content Creator"];
+    let i = 0, j = 0, currentPhrase = [], isDeleting = false;
+    function type() {
+      if(i>=phrases.length) i=0;
+      let fullText = phrases[i];
+      if(isDeleting) currentPhrase = fullText.substring(0,j--);
+      else currentPhrase = fullText.substring(0,j++);
+      typedText.textContent = currentPhrase;
+      if(!isDeleting && j===fullText.length+1){ isDeleting=true; setTimeout(type,500);}
+      else if(isDeleting && j===0){ isDeleting=false; i++; setTimeout(type,300);}
+      else{ setTimeout(type,100);}
+    }
+    type();
+
+    // Animate skill bars
+    const bars = document.querySelectorAll('.skill-bar .bar div');
+    function animateSkills() {
+      bars.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if(rect.top < window.innerHeight) bar.style.width = bar.getAttribute('data-width');
+      });
+    }
+    window.addEventListener('scroll', animateSkills);
+    window.addEventListener('load', animateSkills);
+
+    // Fade-in sections
+    const sections = document.querySelectorAll('section');
+    function revealSections() {
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) section.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+
+    // Back to top
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll',()=>{ backToTop.style.display = window.scrollY>500?'block':'none';});
+    backToTop.addEventListener('click',()=>{ window.scrollTo({top:0,behavior:'smooth'}); });
+
+    // Animated counters
+    function animateCounter(id,target) {
+      let count=0;
+      const speed = 200;
+      const increment = target/speed;
+      const el = document.getElementById(id);
+      function update() {
+        count+=increment;
+        if(count>=target) el.textContent=target;
+        else { el.textContent=Math.floor(count); requestAnimationFrame(update);}
+      }
+      update();
+    }
+    window.addEventListener('load',()=>{
+      animateCounter('projects', 120);
+      animateCounter('clients', 75);
+      animateCounter('years', 5);
+    });
+  </script>
+</body>
+</html>
